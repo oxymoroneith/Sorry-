@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Lauretta ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: #ece5dd;
+  overflow: hidden;
+}
+
+/* START SCREEN */
+#startScreen {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+#startBtn {
+  background: white;
+  border: none;
+  padding: 20px 30px;
+  font-size: 22px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* WHATSAPP CHAT */
+#chatScreen {
+  display: none;
+  height: 100vh;
+  background: #e5ddd5;
+}
+
+.header {
+  background: #075e54;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.chat {
+  padding: 15px;
+}
+
+.message {
+  background: #dcf8c6;
+  padding: 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* CARD */
+#cardOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  animation: openCard 0.6s ease;
+}
+
+@keyframes openCard {
+  from {transform: scale(0.7); opacity:0;}
+  to {transform: scale(1); opacity:1;}
+}
+
+.card h2 {
+  color: #e91e63;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* FLOATING SWEETS */
+.floating {
+  position: absolute;
+  font-size: 30px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="startScreen">
+  <button id="startBtn">Hey mommah ❤️</button>
+</div>
+
+<!-- CHAT -->
+<div id="chatScreen">
+  <div class="header">Lauretta 💕</div>
+  <div class="chat">
+    <div class="message" onclick="openCard()">
+      Tap to open my heart 💌
+    </div>
+  </div>
+</div>
+
+<!-- CARD -->
+<div id="cardOverlay">
+  <div class="card">
+    <h2>My Love Lauretta 🤍</h2>
+    <p>
+      I’m so sorry you had to go through something like that.  
+      What that man did was wrong, disrespectful, and completely unacceptable.  
+      None of it is your fault — not even a little.
+      <br><br>
+      I hate that I wasn’t there in that moment to stand up for you and protect you.
+      Please know this hurts me deeply, because you mean everything to me.
+      <br><br>
+      I believe you. I see you. And I’m always on your side.
+      You are strong, precious, and deserving of safety, love, and peace.
+      <br><br>
+      If you feel shaken, angry, or tired — I’m right here with you.
+      You never have to face anything alone.
+      <br><br>
+      I love you endlessly 🍫🍦🍬
+    </p>
+    <strong>Forever yours,<br>Keith</strong>
+  </div>
+</div>
+
+<!-- FLOATING SWEETS -->
+<script>
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("chatScreen").style.display = "block";
+};
+
+function openCard() {
+  document.getElementById("cardOverlay").style.display = "flex";
+}
+
+// sweets
+const sweets = ["🍦","🍫","🍬","🍭"];
+for(let i=0;i<15;i++){
+  let s = document.createElement("div");
+  s.className = "floating";
+  s.style.left = Math.random()*100 + "vw";
+  s.style.animationDuration = (5 + Math.random()*5) + "s";
+  s.innerText = sweets[Math.floor(Math.random()*sweets.length)];
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
